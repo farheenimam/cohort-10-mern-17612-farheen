@@ -23,3 +23,10 @@ export const new_note = async(req, res) => {
     log.info({userId: req.user.id, noteId: note.id}, "Note created");
     res.status(201).json(show(note));
 };
+
+export const update_note = async(req, res) => {
+    const {title, content} = req.body ?? {};
+    const note = await notes.edit_note(req.user.id, req.params.id, title, content);
+    log.info({userId: req.user.id, noteId: note.id}, "Note updated");
+    res.json(show(note));
+};

@@ -1,6 +1,6 @@
 import express from "express";
 import {signup, login, logout, me} from "../controller/auth.js";
-import {new_note} from "../controller/notes.js";
+import {new_note, update_note} from "../controller/notes.js";
 import {check_token} from "../middleware/auth.js";
 import {limit} from "../middleware/limit.js";
 
@@ -14,5 +14,6 @@ router.post("/logout", check_token, logout);
 router.get("/me", check_token, me);
 
 router.post("/notes", check_token, new_note);
+router.put("/notes/:id", check_token, update_note);
 
 export default router;
