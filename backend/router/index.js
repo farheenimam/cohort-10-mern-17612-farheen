@@ -1,8 +1,8 @@
 import express from "express";
 import {signup, login, logout, me} from "../controller/auth.js";
-import {new_note} from "../controller/notes.js";
 import {check_token} from "../middleware/auth.js";
 import {limit} from "../middleware/limit.js";
+import {new_note, list_notes, get_note} from "../controller/notes.js";
 
 /** @type {import("express").Router} */
 const router = express.Router();
@@ -14,5 +14,7 @@ router.post("/logout", check_token, logout);
 router.get("/me", check_token, me);
 
 router.post("/notes", check_token, new_note);
+router.get("/notes", check_token, list_notes);
+router.get("/notes/:id", check_token, get_note);
 
 export default router;

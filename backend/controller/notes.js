@@ -23,3 +23,12 @@ export const new_note = async(req, res) => {
     log.info({userId: req.user.id, noteId: note.id}, "Note created");
     res.status(201).json(show(note));
 };
+
+export const list_notes = async(req, res) => {
+    const list = await notes.all_notes(req.user.id);
+    res.json(list.map(show));
+};
+
+export const get_note = async(req, res) => {
+    res.json(show(await notes.one_note(req.user.id, req.params.id)));
+};
